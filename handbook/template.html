@@ -1,0 +1,365 @@
+<title>REPO_NAME Field Guide</title>
+<!-- /handbook template. Replace every ALL_CAPS placeholder. Delete sections that do not apply.
+     Components available: .facts, .legend + .tag(read|ran|traced|idea), .chip(good|bad|neutral),
+     .grid + .card, .callout(note|warn), .table-wrap > table, pre.code (.c comment, .k keyword),
+     .path, figure.diagram > .plate > pre.mermaid, ol.steps, .annotated, .sim (optional widget),
+     .improve > .item(.priority) with p.ev, .week > .card h4[data-day]. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a field manual. Sticky contents rail on the left, one reading column on the right.
+   Diagrams sit on light "plates" in both themes so the drawings stay legible. */
+:root {
+  --paper: #F3F6F6; --surface: #FFFFFF; --ink: #132227; --muted: #536469; --line: #D3DDDE;
+  --accent: #0B6E73; --accent-soft: #DCEDED; --amber: #8A5200; --amber-soft: #FBEFD8;
+  --good: #1E7444; --good-soft: #DCF0E3; --bad: #B0261E; --bad-soft: #F8DFDC; --neutral: #56636B; --neutral-soft: #E5EAEC;
+  --code-bg: #10201F; --code-fg: #D9E8E7; --code-dim: #8FB0AE; --code-key: #7FD3CF;
+  --plate: #FBFDFD; --plate-ink: #132227;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0C1416; --surface: #131F22; --ink: #DCE8EA; --muted: #95A8AC; --line: #26373B;
+    --accent: #52C4C8; --accent-soft: #123A3C; --amber: #F2B65E; --amber-soft: #3A2A10;
+    --good: #72D49C; --good-soft: #12341F; --bad: #FF8C82; --bad-soft: #3D1714; --neutral: #AAB7BD; --neutral-soft: #233034;
+    --code-bg: #081012; --code-fg: #D9E8E7; --code-dim: #7E9C9A; --code-key: #7FD3CF;
+    --plate: #F4F8F8; --plate-ink: #132227;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0C1416; --surface: #131F22; --ink: #DCE8EA; --muted: #95A8AC; --line: #26373B;
+  --accent: #52C4C8; --accent-soft: #123A3C; --amber: #F2B65E; --amber-soft: #3A2A10;
+  --good: #72D49C; --good-soft: #12341F; --bad: #FF8C82; --bad-soft: #3D1714; --neutral: #AAB7BD; --neutral-soft: #233034;
+  --code-bg: #081012; --code-fg: #D9E8E7; --code-dim: #7E9C9A; --code-key: #7FD3CF;
+  --plate: #F4F8F8; --plate-ink: #132227;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.shell { max-width: 1240px; margin: 0 auto; padding-inline: 20px; padding-block: 28px 80px; display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 48px; }
+@media (max-width: 920px) { .shell { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-inline: 16px; } }
+
+/* ---------- contents rail ---------- */
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); align-self: start; max-height: calc(100vh - 40px); overflow-y: auto; }
+nav.toc .toc-title { font-family: var(--font-display); font-weight: 700; font-size: 15px; letter-spacing: .02em; margin-bottom: 10px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: toc; }
+nav.toc li { counter-increment: toc; }
+nav.toc a { display: grid; grid-template-columns: 26px 1fr; gap: 4px; padding: 5px 8px; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: 14.5px; line-height: 1.35; }
+nav.toc a::before { content: counter(toc, decimal-leading-zero); font-family: var(--font-mono); font-size: 11.5px; padding-top: 2px; color: var(--accent); }
+nav.toc a:hover, nav.toc a:focus-visible { background: var(--accent-soft); color: var(--ink); outline: none; }
+nav.toc .toc-part { font-size: 11.5px; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); margin: 14px 8px 4px; counter-increment: none; }
+@media (max-width: 920px) {
+  nav.toc { position: static; max-height: none; border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--surface); }
+  nav.toc ol { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+
+/* ---------- type ---------- */
+main { min-width: 0; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; }
+h1 { font-size: clamp(34px, 5vw, 52px); font-weight: 700; margin: 0 0 14px; letter-spacing: -.01em; }
+h2 { font-size: clamp(25px, 3vw, 31px); font-weight: 700; margin: 0 0 6px; }
+h3 { font-size: 20px; font-weight: 600; margin: 28px 0 8px; }
+p { margin: 0 0 14px; max-width: 72ch; }
+ul, ol { max-width: 72ch; padding-left: 22px; margin: 0 0 14px; }
+li { margin-bottom: 6px; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+code, .mono { font-family: var(--font-mono); font-size: .84em; }
+p code, li code, td code, .card code { background: var(--accent-soft); color: var(--ink); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.lede { font-size: 19.5px; color: var(--ink); max-width: 66ch; }
+.sub { color: var(--muted); }
+
+/* ---------- sections ---------- */
+header.hero { padding-block: 8px 30px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+section { padding-block: 40px 8px; border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
+section:last-of-type { border-bottom: 0; }
+.section-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.section-num { font-family: var(--font-mono); font-size: 13px; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 1px 9px; }
+
+/* ---------- facts strip ---------- */
+.facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 20px 0 6px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.fact { display: grid; gap: 0; }
+.fact b { font-family: var(--font-display); font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.fact span { font-size: 13.5px; color: var(--muted); }
+
+/* ---------- provenance tags & status chips ---------- */
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 14px 0 0; font-size: 14.5px; color: var(--muted); align-items: center; }
+.tag { display: inline-block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; border: 1px solid; vertical-align: 2px; white-space: nowrap; }
+.tag.read { color: var(--accent); border-color: var(--accent); }
+.tag.ran { color: var(--good); border-color: var(--good); }
+.tag.traced { color: var(--amber); border-color: var(--amber); }
+.tag.idea { color: var(--muted); border-color: var(--muted); }
+.chip { display: inline-block; min-width: 40px; text-align: center; font-family: var(--font-mono); font-weight: 600; font-size: 12.5px; padding: 2px 8px; border-radius: 999px; }
+.chip.good { background: var(--good-soft); color: var(--good); }
+.chip.bad { background: var(--bad-soft); color: var(--bad); }
+.chip.neutral { background: var(--neutral-soft); color: var(--neutral); }
+
+/* ---------- cards / grids ---------- */
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); margin: 16px 0 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.card h4 { margin: 0 0 4px; font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+.card p { font-size: 15.5px; margin: 0; color: var(--muted); }
+.card p + p { margin-top: 6px; }
+
+/* ---------- callouts ---------- */
+.callout { border-radius: 10px; padding: 14px 18px; margin: 18px 0; max-width: 80ch; border: 1px solid; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout .callout-title { font-family: var(--font-display); font-weight: 700; margin-bottom: 4px; }
+.callout.note { background: var(--accent-soft); border-color: transparent; }
+.callout.warn { background: var(--amber-soft); border-color: var(--amber); }
+
+/* ---------- tables ---------- */
+.table-wrap { overflow-x: auto; margin: 14px 0 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; background: var(--paper); }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- code ---------- */
+pre.code { background: var(--code-bg); color: var(--code-fg); font-family: var(--font-mono); font-size: 13.5px; line-height: 1.55; padding: 16px 18px; border-radius: 10px; overflow-x: auto; margin: 14px 0 18px; max-width: 100%; }
+pre.code .c { color: var(--code-dim); }
+pre.code .k { color: var(--code-key); }
+.path { font-family: var(--font-mono); font-size: 13px; color: var(--accent); overflow-wrap: anywhere; }
+
+/* ---------- diagrams ---------- */
+figure.diagram { margin: 16px 0 22px; }
+.plate { background: var(--plate); color: var(--plate-ink); border: 1px solid var(--line); border-radius: 12px; padding: 16px; overflow-x: auto; }
+.plate pre.mermaid { margin: 0; background: transparent; font-family: var(--font-body); min-width: 560px; text-align: center; }
+figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; max-width: 80ch; }
+
+/* ---------- step list ---------- */
+.steps { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 10px; max-width: 86ch; counter-reset: s; }
+.steps > li { counter-increment: s; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 0; }
+.steps > li::before { content: counter(s); font-family: var(--font-display); font-weight: 700; font-size: 18px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--surface); }
+.steps h4 { margin: 2px 0 2px; font-family: var(--font-display); font-weight: 600; font-size: 17px; }
+.steps p { margin: 0; font-size: 15.5px; }
+
+/* ---------- annotated code ---------- */
+.annotated { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.annotated pre.code { margin: 0; }
+.annotated ol { margin: 0; font-size: 15.5px; }
+@media (max-width: 1080px) { .annotated { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- optional interactive widget ---------- */
+.sim { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 16px 0 22px; }
+.sim-row { display: grid; grid-template-columns: 112px 128px 104px minmax(0, 1fr); gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.sim-row:last-child { border-bottom: 0; }
+.sim-row.head { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 0; }
+.sim button.cycle { font: inherit; font-family: var(--font-mono); font-weight: 600; font-size: 12.5px; border-radius: 999px; padding: 4px 10px; cursor: pointer; border: 1px dashed var(--muted); min-width: 92px; background: var(--paper); color: var(--ink); }
+.sim button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sim .why { font-size: 14px; color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
+.sim-foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 12px; font-size: 14px; color: var(--muted); }
+.sim button.reset { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+@media (max-width: 640px) { .sim-row { grid-template-columns: 1fr 1fr; } .sim-row.head { display: none; } .sim-row .why { grid-column: 1 / -1; } }
+
+/* ---------- improvement list ---------- */
+.improve { display: grid; gap: 10px; margin: 14px 0 22px; }
+.item { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.item.priority { border-left: 4px solid var(--amber); }
+.item h4 { margin: 0 0 6px; font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+.item p { font-size: 15.5px; margin: 0 0 6px; }
+.item p:last-child { margin-bottom: 0; }
+.item .ev { font-size: 14px; color: var(--muted); }
+
+.week { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); margin: 16px 0; }
+.week .card h4::before { content: attr(data-day); display: block; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+footer { color: var(--muted); font-size: 14px; padding-top: 24px; }
+</style>
+
+<div class="shell">
+  <nav class="toc" aria-label="Contents">
+    <div class="toc-title">Contents</div>
+    <ol>
+      <li class="toc-part">Orientation</li>
+      <li><a href="#why">What it is and why it exists</a></li>
+      <li><a href="#words">Words you need first</a></li>
+      <li><a href="#context">Where it sits</a></li>
+      <li><a href="#layers">The code, layer by layer</a></li>
+      <li><a href="#request">One request, start to finish</a></li>
+      <li class="toc-part">Core ideas</li>
+      <li><a href="#idea1">IDEA_1_TITLE</a></li>
+      <!-- one <li> per core idea -->
+      <li class="toc-part">See it work</li>
+      <li><a href="#example">Worked example</a></li>
+      <li><a href="#run">Run it yourself</a></li>
+      <li class="toc-part">Around the core</li>
+      <li><a href="#storage">Where results are stored</a></li>
+      <li><a href="#ops">Running in production</a></li>
+      <li><a href="#tests">Safety nets</a></li>
+      <li class="toc-part">Taking over</li>
+      <li><a href="#improve">Room for improvement</a></li>
+      <li><a href="#learn">A first-week reading plan</a></li>
+      <li><a href="#sources">What this guide is based on</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="eyebrow">REPO_NAME · version VERSION · branch BRANCH</div>
+      <h1>REPO_NAME Field Guide</h1>
+      <p class="lede">ONE_SENTENCE: a beginner's walk through what it does, how one input moves through it, the ideas everything else is built on, and what is still unfinished.</p>
+      <div class="facts" role="list">
+        <div class="fact" role="listitem"><b>N</b><span>COUNTED_THING</span></div>
+        <!-- 3–5 counted facts -->
+      </div>
+      <div class="legend">
+        <span><span class="tag read">read</span> confirmed by reading the code</span>
+        <span><span class="tag ran">ran</span> confirmed by running it in this session</span>
+        <span><span class="tag traced">traced by hand</span> worked out by following the code, not executed</span>
+        <span><span class="tag idea">idea</span> a suggestion, not something in the repo</span>
+      </div>
+      <p class="sub" style="margin-top:12px">File references look like <span class="path">path/to/file.ext:42</span>. Paths are relative to the repo root. EXECUTION_STATEMENT (what was and was not run).</p>
+    </header>
+
+    <!-- 01 -->
+    <section id="why">
+      <div class="section-head"><span class="section-num">01</span><h2>What it is and why it exists</h2></div>
+      <div class="callout note"><p class="callout-title">In one sentence</p><p>PURPOSE, quoting the code's own name for itself.</p></div>
+      <h3>Why it is built this way</h3>
+      <div class="grid">
+        <div class="card"><h4>DESIGN_PROPERTY</h4><p>EVIDENCE with <span class="path">file:line</span>.</p></div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section id="words">
+      <div class="section-head"><span class="section-num">02</span><h2>Words you need first</h2></div>
+      <div class="grid">
+        <div class="card"><h4>TERM</h4><p>PLAIN_DEFINITION and where it appears.</p></div>
+        <!-- 8–12 terms -->
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section id="context">
+      <div class="section-head"><span class="section-num">03</span><h2>Where it sits</h2><span class="tag read">read</span></div>
+      <figure class="diagram">
+        <div class="plate">
+<pre class="mermaid">
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#DCEDED","primaryTextColor":"#132227","primaryBorderColor":"#0B6E73","lineColor":"#536469","fontFamily":"Source Sans 3, sans-serif","fontSize":"15px"}}}%%
+flowchart LR
+  CALLER["Caller"] -->|"how it calls"| SYS["This repo"]
+  SYS -->|"reads / writes"| DB[("Store")]
+</pre>
+        </div>
+        <figcaption>SOURCE citations.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 04 -->
+    <section id="layers">
+      <div class="section-head"><span class="section-num">04</span><h2>The code, layer by layer</h2><span class="tag read">read</span></div>
+      <!-- flowchart TB with subgraphs per layer, then a table -->
+      <div class="table-wrap"><table>
+        <thead><tr><th>Folder</th><th>What lives there</th><th>Open this first</th></tr></thead>
+        <tbody><tr><td><code>FOLDER/</code></td><td>ROLE</td><td><span class="path">FILE</span></td></tr></tbody>
+      </table></div>
+    </section>
+
+    <!-- 05 -->
+    <section id="request">
+      <div class="section-head"><span class="section-num">05</span><h2>One request, start to finish</h2><span class="tag read">read</span></div>
+      <!-- sequenceDiagram in a plate (add actorBkg / noteBkgColor themeVariables) -->
+      <ol class="steps">
+        <li><div><h4>STEP</h4><p>WHAT_HAPPENS <span class="path">file:line</span></p></div></li>
+      </ol>
+      <div class="callout note"><p class="callout-title">When something fails</p><p>FAILURE_PATH with citations.</p></div>
+    </section>
+
+    <!-- 06+ : one section per core idea -->
+    <section id="idea1">
+      <div class="section-head"><span class="section-num">06</span><h2>Idea 1: IDEA_1_TITLE</h2><span class="tag read">read</span></div>
+      <div class="annotated">
+<pre class="code"><span class="c"># path/to/file:line (trimmed)</span>
+REAL_SNIPPET                     <span class="c"># ①</span></pre>
+        <ol><li><strong>PART</strong>: what it means.</li></ol>
+      </div>
+      <!-- rules table; diagram; .callout.warn for traps the code warns about -->
+      <!-- Optional .sim widget: port exact logic from the cited function; default to the worked example. -->
+    </section>
+
+    <!-- 10 -->
+    <section id="example">
+      <div class="section-head"><span class="section-num">10</span><h2>Worked example: EXAMPLE_NAME</h2><span class="tag traced">traced by hand</span></div>
+      <h3>A. The input</h3>
+      <h3>B. What gets added or transformed</h3>
+      <h3>C. Each decision, followed through the code</h3>
+      <ol class="steps"><li><div><h4>DECISION <span class="chip good">RESULT</span></h4><p>WHY, citing lines.</p></div></li></ol>
+      <!-- .callout.warn if the trace disagrees with the repo's own expected results, with git history -->
+      <h3>D. What comes out</h3>
+      <h3>E. What gets stored</h3>
+    </section>
+
+    <!-- 11 -->
+    <section id="run">
+      <div class="section-head"><span class="section-num">11</span><h2>Run it yourself</h2><span class="tag read">read</span></div>
+      <div class="callout warn"><p class="callout-title">Prerequisite most people miss</p><p>PREREQ.</p></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Goal</th><th>Command</th><th>Needs</th></tr></thead>
+        <tbody><tr><td>GOAL</td><td><code>COMMAND</code></td><td>NEEDS</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <!-- 12 -->
+    <section id="storage">
+      <div class="section-head"><span class="section-num">12</span><h2>Where results are stored</h2><span class="tag read">read</span></div>
+      <!-- erDiagram in a plate -->
+    </section>
+
+    <!-- 13 -->
+    <section id="ops">
+      <div class="section-head"><span class="section-num">13</span><h2>Running in production</h2><span class="tag read">read</span></div>
+      <div class="grid"><div class="card"><h4>TOPIC</h4><p>FACT <span class="path">file:line</span></p></div></div>
+      <!-- .callout.warn: security posture as written -->
+    </section>
+
+    <!-- 14 -->
+    <section id="tests">
+      <div class="section-head"><span class="section-num">14</span><h2>Safety nets</h2><span class="tag read">read</span></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>File</th><th>Protects against</th><th>Data</th></tr></thead>
+        <tbody><tr><td><span class="path">TEST_FILE</span></td><td>RISK</td><td>DATA</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <!-- 15 -->
+    <section id="improve">
+      <div class="section-head"><span class="section-num">15</span><h2>Room for improvement</h2></div>
+      <h3>Confirm first</h3>
+      <div class="improve">
+        <div class="item priority"><h4>1. FINDING <span class="tag traced">traced by hand</span></h4><p>DETAIL</p><p class="ev">Evidence: <span class="path">file:line</span></p></div>
+      </div>
+      <h3>Unfinished or dead paths</h3><div class="improve"></div>
+      <h3>Quality</h3><div class="improve"></div>
+      <h3>Housekeeping</h3><div class="improve"></div>
+      <h3>Paths not yet explored</h3><div class="improve"></div>
+    </section>
+
+    <!-- 16 -->
+    <section id="learn">
+      <div class="section-head"><span class="section-num">16</span><h2>A first-week reading plan</h2><span class="tag idea">idea</span></div>
+      <div class="week">
+        <div class="card"><h4 data-day="Day 1 · AREA">TITLE</h4><p>FILES in order.</p></div>
+        <!-- Days 2–5 -->
+      </div>
+    </section>
+
+    <!-- 17 -->
+    <section id="sources">
+      <div class="section-head"><span class="section-num">17</span><h2>What this guide is based on</h2></div>
+      <p><strong>Read for this guide:</strong> FILES.</p>
+      <p><strong>Not read in depth:</strong> FILES.</p>
+      <p><strong>Executed:</strong> COMMANDS_RUN or "nothing".</p>
+      <footer>Prepared from the repository at commit COMMIT (BRANCH), DATE.</footer>
+    </section>
+  </main>
+</div>
