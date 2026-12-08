@@ -5,7 +5,7 @@ description: Turn a technical plan, architecture decision or explainer into a po
 
 # Pharmacist Picasso
 
-Builds an explainer page that reads like a well-made medicine box: firm colour blocks, one idea, every fact findable, nothing decorative that doesn't carry meaning. Two audiences in one page: tab 1 for someone learning the idea, tab 2 for the engineer who will build it.
+Works for any subject (infra, product, finance, data, games, healthcare). The name comes from the first page it made, which looked like a medicine box: firm colour blocks, one idea, every fact findable, nothing decorative that doesn't carry meaning. That discipline carries over; the colours and metaphor are re-chosen per subject. Two audiences in one page: tab 1 for someone learning the idea, tab 2 for the engineer who will build it.
 
 ## Before writing
 
@@ -25,7 +25,20 @@ TYPE    a display face at 800 + its text weight + a mono for code
 LAYOUT  first screen split, then full-width bands; stack below 600px
 ```
 
-Default when the subject has no look of its own: white ground, ink `#0c120f`, emerald `#00a86b` as the dominant field, pale pink `#ffd6e0` for warnings and open items, red only for leaks or failures. Schibsted Grotesk 800/400 + JetBrains Mono. Dark theme via `light-dark()`.
+**The look is chosen per subject, every time.** The medicine label is just the name, not the style. Pick IDEA, COLOUR and TYPE from the subject's own world in this order:
+
+1. The user's brand, design system or stated mood.
+2. The subject's own colours and lettering: a shipping plan borrows a cargo manifest (container orange, stencil type), a finance review a central-bank bulletin (deep teal, serif display), a game design doc a cartridge label, a data pipeline a transit map (line colours per stage).
+3. Only if the subject has no look of its own (generic tech, business, office work), use one of these presets:
+
+| Preset | Ground / fields | Type |
+| --- | --- | --- |
+| Pharmacy label | white, emerald `#00a86b` block, pale pink `#ffd6e0` warnings, black ink | Schibsted Grotesk 800 + 400 |
+| Central bank bulletin | white, ink `#14161a`, deep teal `#0b5d63`, rule grey | Libre Caslon Text + Inter |
+| Transit authority | deep green `#00463c` first screen, lime-white `#e6f5c8`, coral `#ff6f59` for trouble | Inter Tight 700 + Inter |
+| Product changelog | white, signal green `#00a862` band, mist `#eafaf2` | Space Grotesk 500 + Inter |
+
+Whatever is chosen: one dominant colour, one support, one alarm colour for failures, flat fields reaching the edges, a mono face for code, dark theme via `light-dark()`. Healthcare subjects should not default to pharmacy green unless it fits; pick what the reader's world looks like.
 
 ## Page structure
 
