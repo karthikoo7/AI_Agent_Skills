@@ -12,3 +12,6 @@ Added 2026-12-07 (third-party, each folder has its source's LICENSE):
 - [jakubkrehel/skills](https://github.com/jakubkrehel/skills) (MIT): afk, better-accessibility, better-colors, better-interface, better-layout, better-motion, better-typography, better-ui, better-writing, break, build-design, explain-interface, interface-review, state-machine, upskill, variant
 - [mattpocock/skills](https://github.com/mattpocock/skills) (MIT): improve-codebase-architecture
 - [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (Apache 2.0): impeccable
+
+Added 2026-12-14 (third-party, folder has its source's LICENSE):
+- [obra/superpowers](https://github.com/obra/superpowers) (MIT): writing-plans
