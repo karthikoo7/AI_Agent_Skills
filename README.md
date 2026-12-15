@@ -13,5 +13,5 @@ Added 2026-12-07 (third-party, each folder has its source's LICENSE):
 - [mattpocock/skills](https://github.com/mattpocock/skills) (MIT): improve-codebase-architecture
 - [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (Apache 2.0): impeccable
 
-Added 2026-12-14 (third-party, folder has its source's LICENSE):
-- [obra/superpowers](https://github.com/obra/superpowers) (MIT): writing-plans
+Added 2026-12-14 and 2026-12-15 (third-party, folder has its source's LICENSE):
+- [obra/superpowers](https://github.com/obra/superpowers) (MIT): writing-plans, executing-plans
